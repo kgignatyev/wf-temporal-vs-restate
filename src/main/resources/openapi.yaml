@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Hex Architecture API demo
+  version: 1.0.0
+  description: API for demonstrating Hexagonal Architecture with Kotlin and Spring Boot
+
+servers:
+  - url: http://localhost:8080/api/v1
+
+tags:
+  - name: UserService
+    description: API operations for managing user resources
+
+paths:
+  /users:
+    post:
+      operationId: createUser
+      tags: [ UserService ]
+      description: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/v1.UserCreationRequest'
+      responses:
+        201:
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/v1.User'
+        400:
+          $ref: '#/components/responses/BadRequestInfo'
+
+
+components:
+  responses:
+    BadRequestInfo:
+      description: Bad request description - validation errors
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/v1.ValidationErrors'
+
+  schemas:
+    v1.User:
+      type: object
+      properties:
+        id: { type: string}
+        name: { type: string }
+        department: { type: string }
+        policies: { type: array, items: { $ref: '#/components/schemas/v1.AuthorizationPolicy'}}
+      required: [ id, name, department, policies]
+
+    v1.AuthorizationPolicy:
+      type: object
+      properties:
+        name: { type: string  }
+        subject: { type: string}
+        object: { type: string }
+        actions: { type: array, items: { type: string}}
+      required: [ name, subject, object, actions]
+
+
+    v1.UserCreationRequest:
+      type: object
+      properties:
+        name: { type: string, minLength: 3, maxLength: 100 }
+        department: { type: string, minLength: 3, maxLength: 50}
+        policies: { type: array, items: { $ref: '#/components/schemas/v1.AuthorizationPolicy'}}
+      required: [ name, department, policies]
+
+    v1.ValidationError:
+      type: object
+      properties:
+        obj: { type: string}
+        property: { type: string}
+        message: { type: string}
+      required: [ message ]
+
+    v1.ValidationErrors:
+      type: object
+      properties:
+        errors: { type: array, items: { $ref: '#/components/schemas/v1.ValidationError'}}
+      required: [ errors ]
