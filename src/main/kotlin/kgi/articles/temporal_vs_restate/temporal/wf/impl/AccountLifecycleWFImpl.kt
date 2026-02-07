@@ -7,8 +7,8 @@ import kgi.articles.temporal_vs_restate.finance.PaymentDetails
 import kgi.articles.temporal_vs_restate.temporal.wf.AccountActivities
 import kgi.articles.temporal_vs_restate.temporal.wf.AccountLifecycleWF
 import kgi.articles.temporal_vs_restate.temporal.wf.AccountPaymentActivities
-import kgi.articles.temporal_vs_restate.temporal.wf.AccountState
-import kgi.articles.temporal_vs_restate.temporal.wf.AccountVerificationStatus
+import kgi.articles.temporal_vs_restate.account.AccountState
+import kgi.articles.temporal_vs_restate.account.AccountVerificationStatus
 import java.time.Duration
 
 @WorkflowImpl
@@ -33,9 +33,9 @@ class AccountLifecycleWFImpl : AccountLifecycleWF {
 
         Workflow.await(Duration.ofDays(7)) { currentState != AccountState.CreateAccount }
         if (currentState == AccountState.CreateAccount) {
-            //let's send a reminder
+             //let's send a reminder
             accountActivities.sendReminder(accountId, "Start Trial")
-            Workflow.await(Duration.ofDays(7)) { currentState != AccountState.CreateAccount }
+            Workflow.await(Duration.ofDays(7)) { currentState != AccountState.Trial }
         }
 
         if (currentState == AccountState.CreateAccount) {

@@ -1,0 +1,10 @@
+@startuml
+
+[*] -->  Trial: start trial
+Trial --> AccountDisabled: verification timeout, failure, or expiration
+Trial --> AccountCurrent : customer verification success
+AccountCurrent -->AccountCurrent: renewal payment success
+AccountCurrent --> AccountDisabled: payment failure
+AccountDisabled --> [*]: retention period ended
+
+@enduml

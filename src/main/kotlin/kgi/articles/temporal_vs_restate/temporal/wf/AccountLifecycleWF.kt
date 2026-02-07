@@ -1,6 +1,8 @@
 package kgi.articles.temporal_vs_restate.temporal.wf
 
 import io.temporal.workflow.*
+import kgi.articles.temporal_vs_restate.account.AccountState
+import kgi.articles.temporal_vs_restate.account.AccountVerificationStatus
 import kgi.articles.temporal_vs_restate.finance.PaymentDetails
 
 
@@ -20,14 +22,7 @@ interface AccountLifecycleWF {
     fun paymentSuccess(paymentDetails: PaymentDetails)
 
     @SignalMethod
-    fun accountVerificationReceived(status: AccountVerificationStatus )
+    fun accountVerificationReceived(status: AccountVerificationStatus)
 
 }
 
-enum class AccountState {
-    CreateAccount, Trial, AccountCurrent, AccountDisabled, AccountDecommissioned
-}
-
-enum class AccountVerificationStatus {
-    AccountVerified, AccountNotVerified
-}

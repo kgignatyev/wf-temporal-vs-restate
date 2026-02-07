@@ -6,8 +6,8 @@ import io.temporal.testing.TestWorkflowEnvironment
 import kgi.articles.temporal_vs_restate.temporal.wf.AccountActivities
 import kgi.articles.temporal_vs_restate.temporal.wf.AccountLifecycleWF
 import kgi.articles.temporal_vs_restate.temporal.wf.AccountPaymentActivities
-import kgi.articles.temporal_vs_restate.temporal.wf.AccountState
-import kgi.articles.temporal_vs_restate.temporal.wf.AccountVerificationStatus
+import kgi.articles.temporal_vs_restate.account.AccountState
+import kgi.articles.temporal_vs_restate.account.AccountVerificationStatus
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
